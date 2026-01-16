@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Depositar</title>
+</head>
+  
+</body>
+</html>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+  <div class="card p-4 shadow">
+    <h2 class="text-center mb-4">Depositar</h2>
+
+    <!-- Saldo actual -->
+    <p class="fw-bold">
+      Saldo actual: <span id="saldo" class="text-success">$0</span>
+    </p>
+
+    <!-- alertas -->
+    <div id="mensajeEstado"></div>
+
+    <form id="depositForm">
+      <div class="mb-3">
+        <label class="form-label">Monto a depositar</label>
+        <input type="number" id="monto" class="form-control" required min="1">
+      </div>
+
+      <button type="submit" class="btn btn-success w-100">
+        Realizar depósito
+      </button>
+    </form>
+
+    <p id="leyendaDeposito" class="mt-3 fw-bold text-center d-none"></p>
+
+    <a href="menu.html" class="btn btn-secondary w-100 mt-3">
+      Volver al menú
+    </a>
+  </div>
+</div>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+  const saldoActual = Number(localStorage.getItem("saldo"));
+  $('#saldo').text("$" + saldoActual.toLocaleString());
+
+  $('#depositForm').submit(function (e) {
+    e.preventDefault();
+
+    const monto = Number($('#monto').val());
+    let saldo = Number(localStorage.getItem("saldo"));
+    let movimientos = JSON.parse(localStorage.getItem("movimientos"));
+
+    saldo += monto;
+
+    movimientos.push(`Depósito +$${monto}`);
+
+    localStorage.setItem("saldo", saldo);
+    localStorage.setItem("movimientos", JSON.stringify(movimientos));
+
+    $('#mensajeEstado').html(`
+      <div class="alert alert-success text-center">
+        Depósito realizado exitosamente
+      </div>
+    `);
+
+    $('#leyendaDeposito')
+      .removeClass('d-none')
+      .text(`Monto depositado: $${monto.toLocaleString()}`);
+
+    setTimeout(() => {
+      window.location.href = "deposit.html";
+    }, 2000);
+  });
+</script>
+
+</body>
+</html>

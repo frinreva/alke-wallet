@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú</title>
+</head>
+  
+</body>
+</html>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+  <div class="card p-4 shadow text-center">
+    <h2 class="mb-3">Menú Principal</h2>
+
+    <h4 class="mb-4">
+      Saldo actual: <span class="text-success" id="saldo">$0</span>
+    </h4>
+
+    <!-- Mensaje de redirección -->
+    <div id="mensaje" class="alert alert-info d-none"></div>
+
+    <div class="d-grid gap-3">
+      <button id="btnDepositar" class="btn btn-success">Depositar</button>
+      <button id="btnEnviar" class="btn btn-warning">Enviar Dinero</button>
+      <button id="btnMovimientos" class="btn btn-info text-white">
+        Últimos Movimientos
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Mostrar saldo al cargar
+  const saldo = Number(localStorage.getItem("saldo"));
+  $('#saldo').text("$" + saldo.toLocaleString());
+
+  // Función común para redirigir
+  function redirigir(pagina, texto) {
+    $('#mensaje')
+      .removeClass('d-none')
+      .text(`Redirigiendo a ${texto}`);
+
+    setTimeout(() => {
+      window.location.href = pagina;
+    }, 1000);
+  }
+
+  // Eventos con jQuery
+  $('#btnDepositar').click(function () {
+    redirigir('deposit.html', 'Depósito');
+  });
+
+  $('#btnEnviar').click(function () {
+    redirigir('sendmoney.html', 'Enviar Dinero');
+  });
+
+  $('#btnMovimientos').click(function () {
+    redirigir('transactions.html', 'Últimos Movimientos');
+  });
+</script>
+
+</body>
+</html>

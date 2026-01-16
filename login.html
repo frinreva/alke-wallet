@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>login</title>
+</head>
+  
+</body>
+</html>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<p>Ingrese correo: usuario@mail.com y contraseña: 1234.</p>
+
+<div class="container vh-100 d-flex justify-content-center align-items-center">
+  <div class="card p-4 shadow" style="max-width:400px; width:100%;">
+    <h2 class="text-center mb-4">Inicio de sesión</h2>
+
+    <!-- alertas -->
+    <div id="mensajeEstado"></div>
+
+    <form id="loginForm">
+      <div class="mb-3">
+        <label>Email</label>
+        <input type="email" id="email" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label>Contraseña</label>
+        <input type="password" id="password" class="form-control" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">
+        Iniciar sesión
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Credenciales válidas (simples, para el ejercicio)
+  const emailCorrecto = "usuario@mail.com";
+  const passCorrecta = "1234";
+
+  // Manejo del submit con jQuery
+  $('#loginForm').submit(function (e) {
+    e.preventDefault();
+
+    // Obtener valores con jQuery
+    const email = $('#email').val();
+    const pass = $('#password').val();
+
+    // Limpiar alertas anteriores
+    $('#mensajeEstado').html('');
+
+    if (email === emailCorrecto && pass === passCorrecta) {
+
+      // Alerta de éxito (Bootstrap)
+      $('#mensajeEstado').html(`
+        <div class="alert alert-success text-center">
+          Login exitoso
+        </div>
+      `);
+
+      // Inicializar datos
+      localStorage.setItem("saldo", 1000000);
+      localStorage.setItem("movimientos", JSON.stringify([]));
+
+      // Redirigir después de 1.5 segundos
+      setTimeout(() => {
+        window.location.href = "menu.html";
+      }, 1500);
+
+    } else {
+
+      // Alerta de error (Bootstrap)
+      $('#mensajeEstado').html(`
+        <div class="alert alert-danger text-center">
+          Credenciales incorrectas
+        </div>
+      `);
+    }
+  });
+</script>
+
+</body>
+</html>
